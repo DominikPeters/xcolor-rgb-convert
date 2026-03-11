@@ -1,6 +1,6 @@
 {
   "name": "xcolor-rgb-convert",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Framework-agnostic color parsers/converters and deterministic RGB to xcolor expression conversion",
   "type": "module",
   "main": "dist/index.js",
@@ -32,7 +32,16 @@
     "hsv",
     "converter"
   ],
+  "author": "Dominik Peters",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DominikPeters/xcolor-rgb-convert.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DominikPeters/xcolor-rgb-convert/issues"
+  },
+  "homepage": "https://github.com/DominikPeters/xcolor-rgb-convert#readme",
   "devDependencies": {
     "typescript": "^5.7.3",
     "vitest": "^3.0.5"

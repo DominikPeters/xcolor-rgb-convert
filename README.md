@@ -59,4 +59,5 @@ Alpha channels are accepted but ignored and returned with a warning.
 - It demonstrates both:
   - `rgbToXcolorExpression` interactive conversion flow
   - `parseColorInput` and helper conversions (`rgbToHex`, `hexToRgb`, `hslToRgb`, `hsvToRgb`)
-
+- Repository: [github.com/DominikPeters/xcolor-rgb-convert](https://github.com/DominikPeters/xcolor-rgb-convert)
+- GitHub Pages demo URL: [dominikpeters.github.io/xcolor-rgb-convert/playground/](https://dominikpeters.github.io/xcolor-rgb-convert/playground/)
