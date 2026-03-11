@@ -1,0 +1,38 @@
+{
+  "name": "xcolor-rgb-convert",
+  "version": "0.1.0",
+  "description": "Framework-agnostic color parsers/converters and deterministic RGB to xcolor expression conversion",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "xcolor",
+    "tikz",
+    "color",
+    "rgb",
+    "hsl",
+    "hsv",
+    "converter"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}
