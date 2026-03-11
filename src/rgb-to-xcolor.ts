@@ -848,7 +848,7 @@ function fastAnalyticSearch(targetRgb: [number, number, number], maxMixes: 0 | 1
   };
 }
 
-export function rgbToXcolorExpressionFast(target: RgbColor, options: RgbToXcolorOptions = {}): RgbToXcolorResult {
+export function rgbToXcolorExpression(target: RgbColor, options: RgbToXcolorOptions = {}): RgbToXcolorResult {
   const targetRgb = normalizeTargetRgb(target);
   const maxMixes = (options.threeMixWhiteTail === true
     ? 3

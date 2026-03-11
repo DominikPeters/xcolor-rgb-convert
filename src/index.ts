@@ -1,5 +1,5 @@
 export {
-  rgbToXcolorExpressionFast,
+  rgbToXcolorExpression,
   XCOLOR_BASE_COLORS,
   type RgbColor,
   type RgbToXcolorMode,

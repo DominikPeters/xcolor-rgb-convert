@@ -18,6 +18,8 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "demo:prepare": "node scripts/prepare-demo.mjs",
+    "demo:build": "npm run build && npm run demo:prepare",
     "test": "vitest run",
     "prepublishOnly": "npm run build && npm test"
   },

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>xcolor-rgb-convert playground</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --panel: #ffffff;
+        --ink: #1f2937;
+        --muted: #5b6777;
+        --line: #d9dfeb;
+        --accent: #2b6cf0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 5% 10%, #e8efff 0%, transparent 40%),
+          radial-gradient(circle at 95% 85%, #fef0df 0%, transparent 40%),
+          var(--bg);
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 24px 16px 40px;
+      }
+
+      .title {
+        margin: 0 0 6px;
+        font-size: clamp(1.4rem, 2vw, 2rem);
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 16px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+      }
+
+      .color-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .channel {
+        display: grid;
+        grid-template-columns: 14px 1fr 68px;
+        gap: 8px;
+        align-items: center;
+        margin-top: 8px;
+      }
+
+      .channel-label {
+        font-weight: 700;
+      }
+
+      .channel input[type="number"] {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 6px 8px;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .options label {
+        display: grid;
+        gap: 6px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      select,
+      button,
+      input[type="text"] {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        color: #fff;
+        border-color: var(--accent);
+        background: linear-gradient(135deg, #3776f6, #2b6cf0);
+      }
+
+      .actions {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .status {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .swatch {
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+
+      .swatch-color {
+        height: 68px;
+      }
+
+      .swatch-meta {
+        padding: 8px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .result-box {
+        margin-top: 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        background: #f9fbff;
+      }
+
+      .expr {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .parse-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .parse-output {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f9fbff;
+        padding: 10px;
+      }
+
+      .helpers {
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+        font-size: 0.92rem;
+      }
+
+      .meta {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+
+      .hint {
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1 class="title">xcolor-rgb-convert playground</h1>
+      <p class="subtitle">
+        Drag updates use <code>rgbToXcolorExpression(..., { mode: "drag" })</code>; commit can
+        trigger <code>release</code> refinement.
+      </p>
+
+      <section class="grid">
+        <article class="card">
+          <h2>RGB to xcolor</h2>
+          <div class="color-row">
+            <input id="picker" type="color" value="#7b2d43" />
+            <div>
+              <div class="channel">
+                <span class="channel-label">R</span>
+                <input id="r-range" type="range" min="0" max="255" value="123" />
+                <input id="r-number" type="number" min="0" max="255" value="123" />
+              </div>
+              <div class="channel">
+                <span class="channel-label">G</span>
+                <input id="g-range" type="range" min="0" max="255" value="45" />
+                <input id="g-number" type="number" min="0" max="255" value="45" />
+              </div>
+              <div class="channel">
+                <span class="channel-label">B</span>
+                <input id="b-range" type="range" min="0" max="255" value="67" />
+                <input id="b-number" type="number" min="0" max="255" value="67" />
+              </div>
+            </div>
+          </div>
+
+          <div class="options">
+            <label>
+              Max mixes
+              <select id="max-mixes">
+                <option value="0">0 (named only)</option>
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+              </select>
+            </label>
+            <label>
+              Release refinement
+              <span class="checkbox-row">
+                <input id="release-refine" type="checkbox" checked />
+                <span>Enable wider pass on commit</span>
+              </span>
+            </label>
+            <label>
+              Exact mode
+              <span class="checkbox-row">
+                <input id="exact-mode" type="checkbox" />
+                <span>Allow real percentages in [0,100]</span>
+              </span>
+            </label>
+            <label>
+              3-mix white-tail mode
+              <span class="checkbox-row">
+                <input id="three-mix-white-tail" type="checkbox" />
+                <span>Search A!p1!B!p2!C!p3 with implicit final white</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="run" type="button">Run release search</button>
+            <span id="status" class="status"></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Result</h2>
+          <div class="swatches">
+            <div class="swatch">
+              <div id="target-swatch" class="swatch-color"></div>
+              <div id="target-meta" class="swatch-meta"></div>
+            </div>
+            <div class="swatch">
+              <div id="result-swatch" class="swatch-color"></div>
+              <div id="result-meta" class="swatch-meta"></div>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="expr">
+              <code id="expression">-</code>
+              <button id="copy" type="button">Copy</button>
+            </div>
+            <div class="meta">
+              <div id="mode">Mode: -</div>
+              <div id="exact">Exact: -</div>
+              <div id="error">Error^2: -</div>
+              <div id="length">Expression length: -</div>
+              <div id="mixes">Mixes: -</div>
+              <div id="checked">Candidates checked: -</div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="grid" style="margin-top: 16px;">
+        <article class="card">
+          <h2>Parse & Convert</h2>
+          <div class="parse-grid">
+            <input id="parse-input" type="text" value="hsl(120, 100%, 50%)" aria-label="Color input" />
+            <div class="actions" style="margin-top: 0;">
+              <button id="parse-run" type="button">Parse</button>
+              <span id="parse-status" class="status"></span>
+            </div>
+            <div id="parse-output" class="parse-output">
+              <div>Result: -</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Helper examples</h2>
+          <div id="helpers" class="helpers"></div>
+          <div class="hint">
+            This playground imports from <code>../dist/index.js</code>, mirroring published package
+            behavior rather than internal source files.
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./playground.js"></script>
+  </body>
+</html>

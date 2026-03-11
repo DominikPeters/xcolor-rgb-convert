@@ -12,7 +12,7 @@ npm install xcolor-rgb-convert
 
 ```ts
 import {
-  rgbToXcolorExpressionFast,
+  rgbToXcolorExpression,
   parseColorInput,
   hslToRgb,
   hsvToRgb,
@@ -22,7 +22,7 @@ import {
 } from "xcolor-rgb-convert";
 ```
 
-### `rgbToXcolorExpressionFast(target, options)`
+### `rgbToXcolorExpression(target, options)`
 
 Converts RGB byte color input to an `xcolor` expression.
 
@@ -52,3 +52,11 @@ Alpha channels are accepted but ignored and returned with a warning.
 
 - This package is intentionally generic and non-TikZ-semantic.
 - TikZ/xcolor alias resolution, `\definecolor` model handling, and style semantics are out of scope for v1.
+
+## Playground
+
+- A static demo lives in `playground/`.
+- It demonstrates both:
+  - `rgbToXcolorExpression` interactive conversion flow
+  - `parseColorInput` and helper conversions (`rgbToHex`, `hexToRgb`, `hslToRgb`, `hsvToRgb`)
+

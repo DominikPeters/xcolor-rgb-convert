@@ -107,6 +107,9 @@ dist
 # vitepress build output
 **/.vitepress/dist
 
+# Playground deployment artifact
+gh-pages/
+
 # vitepress cache directory
 **/.vitepress/cache
 

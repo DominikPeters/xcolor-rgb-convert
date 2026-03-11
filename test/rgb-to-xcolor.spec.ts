@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { rgbToXcolorExpressionFast, type RgbColor } from "../src/index.js";
+import { rgbToXcolorExpression, type RgbColor } from "../src/index.js";
 
 const BASE_COLORS: Array<{ name: string; rgb: RgbColor }> = [
   { name: "black", rgb: { r: 0, g: 0, b: 0 } },
@@ -24,10 +24,10 @@ const BASE_COLORS: Array<{ name: string; rgb: RgbColor }> = [
   { name: "brown", rgb: { r: 191, g: 128, b: 64 } }
 ];
 
-describe("rgbToXcolorExpressionFast", () => {
+describe("rgbToXcolorExpression", () => {
   it("returns exact expressions for xcolor base colors", () => {
     for (const sample of BASE_COLORS) {
-      const result = rgbToXcolorExpressionFast(sample.rgb, {
+      const result = rgbToXcolorExpression(sample.rgb, {
         mode: "release",
         maxMixes: 2
       });
@@ -47,9 +47,9 @@ describe("rgbToXcolorExpressionFast", () => {
     ];
 
     for (const sample of samples) {
-      const first = rgbToXcolorExpressionFast(sample, { mode: "release", maxMixes: 2 });
-      const second = rgbToXcolorExpressionFast(sample, { mode: "release", maxMixes: 2 });
-      const third = rgbToXcolorExpressionFast(sample, { mode: "release", maxMixes: 2 });
+      const first = rgbToXcolorExpression(sample, { mode: "release", maxMixes: 2 });
+      const second = rgbToXcolorExpression(sample, { mode: "release", maxMixes: 2 });
+      const third = rgbToXcolorExpression(sample, { mode: "release", maxMixes: 2 });
 
       expect(second.expression).toBe(first.expression);
       expect(second.error2).toBe(first.error2);
@@ -77,15 +77,15 @@ describe("rgbToXcolorExpressionFast", () => {
     ];
 
     for (const sample of samples) {
-      const drag = rgbToXcolorExpressionFast(sample, { mode: "drag", maxMixes: 2 });
-      const release = rgbToXcolorExpressionFast(sample, { mode: "release", maxMixes: 2 });
+      const drag = rgbToXcolorExpression(sample, { mode: "drag", maxMixes: 2 });
+      const release = rgbToXcolorExpression(sample, { mode: "release", maxMixes: 2 });
       expect(release.error2).toBeLessThanOrEqual(drag.error2);
     }
   });
 
   it("supports exact white-tail search with implicit final white mix", () => {
     const sample: RgbColor = { r: 123, g: 45, b: 67 };
-    const result = rgbToXcolorExpressionFast(sample, {
+    const result = rgbToXcolorExpression(sample, {
       mode: "release",
       maxMixes: 3,
       exact: true,
@@ -99,13 +99,13 @@ describe("rgbToXcolorExpressionFast", () => {
 
   it("three-mix white-tail mode is deterministic", () => {
     const sample: RgbColor = { r: 26, g: 43, b: 60 };
-    const first = rgbToXcolorExpressionFast(sample, {
+    const first = rgbToXcolorExpression(sample, {
       mode: "release",
       maxMixes: 3,
       exact: true,
       threeMixWhiteTail: true
     });
-    const second = rgbToXcolorExpressionFast(sample, {
+    const second = rgbToXcolorExpression(sample, {
       mode: "release",
       maxMixes: 3,
       exact: true,
